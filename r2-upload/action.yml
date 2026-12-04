@@ -1,0 +1,28 @@
+name: Upload release artifact to R2
+description: 用 GitHub OIDC 把发布产物上传到 R2；仓库里不需要任何 Secret，失败只告警不影响部署。
+inputs:
+  artifact:
+    description: 产物文件路径（相对工作区）
+    required: true
+  sha:
+    description: 版本号（commit sha）
+    required: true
+  worker-url:
+    description: 上传入口
+    required: false
+    default: https://upload.sherlockguo.com
+  audience:
+    description: OIDC audience
+    required: false
+    default: https://upload.sherlockguo.com
+runs:
+  using: composite
+  steps:
+    - name: Upload to R2
+      shell: bash
+      env:
+        ARTIFACT: ${{ inputs.artifact }}
+        SHA: ${{ inputs.sha }}
+        WORKER_URL: ${{ inputs.worker-url }}
+        AUDIENCE: ${{ inputs.audience }}
+      run: bash "${{ github.action_path }}/upload.sh"

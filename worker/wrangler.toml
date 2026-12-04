@@ -1,0 +1,14 @@
+name = "deploy-artifacts-upload"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+# 账号 ID 不是密钥（会出现在公开 API 路径里），写在这里省掉一个 Secret
+account_id = "2a5205f18821f595c1074e864cb02a61"
+workers_dev = false
+
+routes = [
+  { pattern = "upload.sherlockguo.com", custom_domain = true }
+]
+
+[[r2_buckets]]
+binding = "ARTIFACTS"
+bucket_name = "deploy-artifacts"
