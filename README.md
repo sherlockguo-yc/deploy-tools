@@ -45,13 +45,14 @@ jobs:
 
 push 到 `main`（改动 `worker/**`）时自动部署，CI 会先跑一遍本地验签测试。
 
-需要在**本仓库**配置一个 GitHub Secret：`CLOUDFLARE_API_TOKEN`（Cloudflare API Token），权限至少包含：
+1. 在**本仓库**配置一个 GitHub Secret：`CLOUDFLARE_API_TOKEN`（Cloudflare API Token），权限只需要两项：
+   - Account → Workers Scripts → Edit
+   - Account → Workers R2 Storage → Edit
+2. 首次部署后，在 Cloudflare 控制台给 Worker `deploy-artifacts-upload` 挂一次自定义域名 `upload.sherlockguo.com`：
+   Workers & Pages → 选中该 Worker → Settings → Domains & Routes → Add → Custom Domain → 填 `upload.sherlockguo.com` → Add Custom Domain。
+   wrangler 不托管路由（`routes = []`），域名只在控制台维护，重复部署不会改动线上路由。
 
-- Account → Workers Scripts → Edit
-- Account → Workers R2 Storage → Edit
-- Zone → DNS → Edit（用于创建 `upload.sherlockguo.com` 自定义域名）
-
-域名 `upload.sherlockguo.com`、桶 `deploy-artifacts`、账号 ID 都写在 `worker/wrangler.toml`；`workers.dev` 入口已关闭，只暴露自定义域名。
+域名、桶、账号 ID 都写在 `worker/wrangler.toml`；`workers.dev` 入口已关闭，只暴露自定义域名。
 
 本地验证 Worker 逻辑（不需要 Cloudflare）：
 

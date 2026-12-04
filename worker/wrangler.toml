@@ -5,9 +5,10 @@ compatibility_date = "2026-12-01"
 account_id = "2a5205f18821f595c1074e864cb02a61"
 workers_dev = false
 
-routes = [
-  { pattern = "upload.sherlockguo.com", custom_domain = true }
-]
+# 自定义域名 upload.sherlockguo.com 在 Cloudflare 控制台挂一次：
+# Workers & Pages → deploy-artifacts-upload → Settings → Domains & Routes → Add → Custom Domain。
+# wrangler 不托管路由，避免重复部署时改动线上路由。
+routes = []
 
 [[r2_buckets]]
 binding = "ARTIFACTS"
